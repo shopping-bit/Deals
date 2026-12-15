@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA — Fine Jewellery & Couture</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #1f1a17;
+      --muted: #766c65;
+      --gold: #b8860b;
+      --gold-dark: #8f6505;
+      --accent: #f3ece1;
+      --border: #e8dfd3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Location Delivery Bar */
+    .location-bar {
+      background: #1f1a17;
+      color: #f8f3eb;
+      font-size: 13px;
+      padding: 9px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .location-bar span#status { color: #f3d078; font-weight: 500; }
+    .location-bar span#coords { color: #d6cfc7; font-size: 12px; }
+    .retry-btn {
+      background: transparent;
+      border: 1px solid #f3d078;
+      color: #f3d078;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--text);
+    }
+    .brand span { color: var(--gold); }
+    .bag-btn {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #efe4d4 0%, #f9f4ec 100%);
+      padding: 44px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 20px;
+      font-size: 15px;
+    }
+
+    /* Category Filters */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 22px 16px 10px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text);
+      transition: 0.2s;
+    }
+    .filter-btn.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* Product Grid */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px 20px 60px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(31, 26, 23, 0.07);
+    }
+    .thumb {
+      height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      position: relative;
+    }
+    .wish-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .cat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .price-row {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price {
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .add-btn {
+      background: var(--accent);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .add-btn:active { background: var(--gold); color: #fff; }
+
+    /* Cart Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 40;
+      justify-content: flex-end;
+    }
+    .modal-backdrop.open { display: flex; }
+    .drawer {
+      background: #fff;
+      width: 100%;
+      max-width: 360px;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 0;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f2ece4;
+      font-size: 14px;
+    }
+    .checkout-btn {
+      width: 100%;
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Location Check Bar -->
+  <div class="location-bar">
+    <span>📍 Express Delivery Check:</span>
+    <span id="status">Requesting location permission...</span>
+    <span id="coords"></span>
+    <button class="retry-btn" onclick="requestUserLocation()">Retry</button>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="brand">AURA<span>.</span></div>
+    <button class="bag-btn" onclick="toggleCart(true)">Bag (<span id="bag-count">0</span>)</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-tag">Festive & Everyday Edit</div>
+    <h1>Timeless Gold & Contemporary Couture</h1>
+    <p>Handcrafted 22K gold-plated jewellery and festive silhouettes curated for effortless elegance.</p>
+  </section>
+
+  <!-- Filters -->
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All Collection</button>
+    <button class="filter-btn" onclick="filterProducts('jewellery', this)">Jewellery</button>
+    <button class="filter-btn" onclick="filterProducts('ethnic', this)">Ethnic & Dresses</button>
+  </div>
+
+  <!-- Product Grid -->
+  <main class="container">
+    <div class="grid" id="product-grid"></div>
+  </main>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="modal-backdrop" id="cart-modal" onclick="if(event.target===this) toggleCart(false)">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>Your Shopping Bag</h3>
+        <button onclick="toggleCart(false)" style="border:none;background:none;font-size:20px;cursor:pointer;">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <p style="color:#766c65;text-align:center;margin-top:40px;">Your bag is empty.</p>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:12px;">
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;">
+          <span>Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+        <button class="checkout-btn" onclick="alert('Order preview ready! Express delivery active for your area.')">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Kundan Choker Necklace Set", category: "jewellery", price: 2499, icon: "📿", bg: "#f9efe0" },
+      { id: 2, name: "22K Gold Plated Jhumkas", category: "jewellery", price: 1199, icon: "✨", bg: "#f5ead6" },
+      { id: 3, name: "Zari Embroidered Anarkali", category: "ethnic", price: 3299, icon: "👗", bg: "#f7e6e8" },
+      { id: 4, name: "Emerald Drop Cocktail Ring", category: "jewellery", price: 899, icon: "💍", bg: "#e8f2ec" },
+      { id: 5, name: "Chanderi Silk Kurta Set", category: "ethnic", price: 2799, icon: "👘", bg: "#f2e9f7" },
+      { id: 6, name: "Pearl Layered Bracelet", category: "jewellery", price: 1050, icon: "🤍", bg: "#f3efe9" }
+    ];
+
+    let cart = [];
+    let wishlist = new Set();
+
+    function renderProducts(filter = "all") {
+      const grid = document.getElementById("product-grid");
+      const list = filter === "all" ? products : products.filter(p => p.category === filter);
+
+      grid.innerHTML = list.map(item => `
+        <div class="card">
+          <div class="thumb" style="background:${item.bg};">
+            <span>${item.icon}</span>
+            <button class="wish-btn" onclick="toggleWish(${item.id})">
+              ${wishlist.has(item.id) ? "❤️" : "🤍"}
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="cat-label">${item.category}</div>
+            <div class="title">${item.name}</div>
+            <div class="price-row">
+              <span class="price">₹${item.price.toLocaleString("en-IN")}</span>
+              <button class="add-btn" onclick="addToCart(${item.id})">+ Add</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterProducts(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts(cat);
+    }
+
+    function toggleWish(id) {
+      if (wishlist.has(id)) wishlist.delete(id);
+      else wishlist.add(id);
+      const activeCat = document.querySelector(".filter-btn.active").textContent.includes("Jewellery")
+        ? "jewellery"
+        : document.querySelector(".filter-btn.active").textContent.includes("Ethnic")
+        ? "ethnic"
+        : "all";
+      renderProducts(activeCat);
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById("bag-count").textContent = cart.length;
+      const itemsEl = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<p style="color:#766c65;text-align:center;margin-top:40px;">Your bag is empty.</p>`;
+        totalEl.textContent = "₹0";
+        return;
+      }
+
+      let total = 0;
+      itemsEl.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br/>
+              <span style="color:#766c65;">₹${item.price.toLocaleString("en-IN")}</span>
+            </div>
+            <button onclick="removeFromCart(${idx})" style="border:none;background:none;color:#b00020;cursor:pointer;">Remove</button>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = `₹${total.toLocaleString("en-IN")}`;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function toggleCart(show) {
+      document.getElementById("cart-modal").classList.toggle("open", show);
+    }
+
+    // Same Location Permission Script on Page Load
+    function requestUserLocation() {
+      const status = document.getElementById("status");
+      const coords = document.getElementById("coords");
+
+      if (!navigator.geolocation) {
+        status.textContent = "Geolocation is not supported by your browser.";
+        return;
+      }
+
+      status.textContent = "Requesting location permission...";
+      coords.textContent = "";
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          status.textContent = "Location Access Granted";
+          coords.textContent = `(Lat: ${position.coords.latitude.toFixed(4)}, Lng: ${position.coords.longitude.toFixed(4)})`;
+        },
+        (error) => {
+          if (error.code === error.PERMISSION_DENIED) {
+            status.textContent = "Permission denied or device location is OFF.";
+          } else {
+            status.textContent = "Unable to retrieve location.";
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    window.onload = function () {
+      renderProducts("all");
+      requestUserLocation();
+    };
+  </script>
+</body>
+</html>
