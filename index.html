@@ -159,16 +159,12 @@
       box-shadow: 0 10px 24px rgba(31, 26, 23, 0.07);
     }
     .thumb {
-      height: 200px;
-      background: #f6efe4;
+      height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
       position: relative;
-      overflow: hidden;
-    }
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
     .wish-btn {
       position: absolute;
@@ -333,13 +329,13 @@
 
   <script>
     const products = [
-  { id: 1, name: "Kundan Choker Necklace Set", category: "jewellery", price: 2499, img: "choker.jpg" },
-  { id: 2, name: "22K Gold Plated Jhumkas", category: "jewellery", price: 1199, img: "jhumkas.jpg" },
-  { id: 3, name: "Zari Embroidered Anarkali", category: "ethnic", price: 3299, img: "anarkali.jpg" },
-  { id: 4, name: "Emerald Drop Cocktail Ring", category: "jewellery", price: 899, img: "ring.jpg" },
-  { id: 5, name: "Chanderi Silk Kurta Set", category: "ethnic", price: 2799, img: "kurta.jpg" },
-  { id: 6, name: "Pearl Layered Bracelet", category: "jewellery", price: 1050, img: "bracelet.jpg" }
-];
+      { id: 1, name: "Kundan Choker Necklace Set", category: "jewellery", price: 2499, icon: "📿", bg: "#f9efe0" },
+      { id: 2, name: "22K Gold Plated Jhumkas", category: "jewellery", price: 1199, icon: "✨", bg: "#f5ead6" },
+      { id: 3, name: "Zari Embroidered Anarkali", category: "ethnic", price: 3299, icon: "👗", bg: "#f7e6e8" },
+      { id: 4, name: "Emerald Drop Cocktail Ring", category: "jewellery", price: 899, icon: "💍", bg: "#e8f2ec" },
+      { id: 5, name: "Chanderi Silk Kurta Set", category: "ethnic", price: 2799, icon: "👘", bg: "#f2e9f7" },
+      { id: 6, name: "Pearl Layered Bracelet", category: "jewellery", price: 1050, icon: "🤍", bg: "#f3efe9" }
+    ];
 
     let cart = [];
     let wishlist = new Set();
@@ -350,12 +346,12 @@
 
       grid.innerHTML = list.map(item => `
         <div class="card">
-          <div class="thumb">
-  <img src="${item.img}" alt="${item.name}" />
-  <button class="wish-btn" onclick="toggleWish(${item.id})">
-    ${wishlist.has(item.id) ? "❤️" : "🤍"}
-  </button>
-</div>
+          <div class="thumb" style="background:${item.bg};">
+            <span>${item.icon}</span>
+            <button class="wish-btn" onclick="toggleWish(${item.id})">
+              ${wishlist.has(item.id) ? "❤️" : "🤍"}
+            </button>
+          </div>
           <div class="card-body">
             <div class="cat-label">${item.category}</div>
             <div class="title">${item.name}</div>
